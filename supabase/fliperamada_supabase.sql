@@ -413,7 +413,7 @@ begin
   if fn_perfil_de(p_usuario) in ('Administrador', 'Gerente') then
     return p_usuario;
   end if;
-  if p_login is null or p_senha is null then
+  if p_login is null or p_senha is null or p_senha = '' then
     raise exception 'RN-04: esta operação exige autorização de Gerente ou Administrador.' using errcode = '42501';
   end if;
   select c.id into v_aut
@@ -458,11 +458,16 @@ returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
 declare v record; v_token uuid;
 begin
+  -- senha nula ou vazia nunca é aceita (crypt(NULL) devolve NULL e burlaria a comparação)
+  if p_login is null or p_senha is null or trim(p_login) = '' or p_senha = '' then
+    raise exception 'Usuário ou senha inválidos.' using errcode = '28P01';
+  end if;
+
   select c.id, c.nome, c.senha_hash, c.ativo, pa.nome as perfil into v
   from colaboradores c join perfis_acesso pa on pa.id = c.perfil_id
   where c.login = lower(trim(p_login));
 
-  if not found or v.senha_hash <> crypt(p_senha, v.senha_hash) then
+  if not found or v.senha_hash is distinct from crypt(p_senha, v.senha_hash) then
     raise exception 'Usuário ou senha inválidos.' using errcode = '28P01';
   end if;
   if not v.ativo then
@@ -499,7 +504,7 @@ begin
     select id into v_perfil from perfis_acesso where nome = p_dados->>'perfil';
     if v_perfil is null then raise exception 'Perfil inválido: %', p_dados->>'perfil'; end if;
   end if;
-  if p_dados->>'senha' is not null and length(p_dados->>'senha') < 6 then
+  if p_dados ? 'senha' and coalesce(length(p_dados->>'senha'), 0) < 6 then
     raise exception 'A senha deve ter ao menos 6 caracteres.';
   end if;
 

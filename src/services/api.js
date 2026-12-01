@@ -41,7 +41,11 @@ async function rpc(funcao, args = {}, comToken = true) {
 const aut = (a) => a ? { p_login_autorizador: a.login, p_senha_autorizador: a.senha } : {};
 
 // ---------- Autenticação ----------
-export const login = (usuario, senha) => rpc('fn_login', { p_login: usuario, p_senha: senha }, false);
+export function login(usuario, senha) {
+    if (!usuario?.trim() || !senha)
+        return Promise.reject(new ErroApi('Informe usuário e senha.'));
+    return rpc('fn_login', { p_login: usuario.trim(), p_senha: senha }, false);
+}
 
 export const logout = () => rpc('fn_logout');
 export function listar(recurso) {
