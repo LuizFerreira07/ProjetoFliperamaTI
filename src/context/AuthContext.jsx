@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useRef, useState } from 'react';
 import * as api from '../services/api';
 
-const CHAVE = 'fliperamada.sessao';
+const CHAVE = 'placar.sessao';
 
 const AuthContext = createContext(null);
 

@@ -30,7 +30,7 @@ export default function Escalas() {
     const [semana, setSemana] = useState(() => inicioDaSemana(new Date()));
     const [novoDia, setNovoDia] = useState(null);
     const [agora, setAgora] = useState(new Date());
-    const chavePonto = `fliperamada.ponto.${sessao?.colaborador_id}`;
+    const chavePonto = `placar.ponto.${sessao?.colaborador_id}`;
     const [ultimoPonto, setUltimoPonto] = useState(() => {
         try {
             return JSON.parse(localStorage.getItem(chavePonto) ?? 'null');

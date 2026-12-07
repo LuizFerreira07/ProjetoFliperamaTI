@@ -6,8 +6,8 @@ export default function Logo({ grande = false }) {
         <rect x="14" y="17" width="12" height="6" rx="3" fill="#1F2A44"/>
       </svg>
       <div className="logo-texto">
-        <span>FLIPERAMADA</span>
-        <span className="logo-ti">TI · ERP</span>
+        <span>PLACAR</span>
+        <span className="logo-ti">ERP · ARCADE</span>
       </div>
     </div>);
 }

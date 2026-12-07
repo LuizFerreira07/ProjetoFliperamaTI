@@ -38,7 +38,7 @@ export default function Dashboard() {
     return (<>
       <div className="saudacao">
         <h1>{saudacao()}, {sessao.nome.split(' ')[0]}!</h1>
-        <p>Aqui está o resumo do Fliperamada hoje.</p>
+        <p>Aqui está o resumo do fliperama hoje.</p>
       </div>
 
       {carregando && !dados ? (<Carregando />) : (<>

@@ -36,7 +36,7 @@ export default function Login() {
           </h2>
           <p>Vendas no balcão, estoque, manutenção das máquinas e fechamento de caixa em um só lugar.</p>
         </div>
-        <small style={{ color: 'var(--lateral-texto-2)' }}>Fliperamada TI · Sistema ERP integrado</small>
+        <small style={{ color: 'var(--lateral-texto-2)' }}>Placar · ERP para fliperamas</small>
         <div className="login-fichas" aria-hidden="true">
           <span /><span /><span />
         </div>

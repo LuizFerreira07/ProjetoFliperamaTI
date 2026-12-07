@@ -1,6 +1,6 @@
-# 🕹️ ERP Fliperamada TI
+# 🕹️ Placar ERP
 
-Sistema de gestão (ERP) para o **Fliperamada TI**, um fliperama fictício. Ele cuida da venda de fichas e conveniência no balcão, do caixa, do estoque, da manutenção das máquinas, da equipe e do financeiro, tudo em um só lugar.
+Sistema de gestão (ERP) para o **Placar**, um fliperama fictício. Ele cuida da venda de fichas e conveniência no balcão, do caixa, do estoque, da manutenção das máquinas, da equipe e do financeiro, tudo em um só lugar.
 
 **🔗 Acesse online:** **[projeto-fliperama-ti.vercel.app](https://projeto-fliperama-ti.vercel.app)**
 
@@ -12,6 +12,7 @@ Sistema de gestão (ERP) para o **Fliperamada TI**, um fliperama fictício. Ele 
 
 > Projeto do curso **Técnico em Desenvolvimento de Sistemas — SENAC**
 > Docente: Alan Motta Schumacher · Entrega: 02/12/2026
+> No documento de escopo, o fliperama aparece como *Fliperamada TI*; o projeto ganhou o nome **Placar**.
 
 ---
 
@@ -70,7 +71,7 @@ Sistema de gestão (ERP) para o **Fliperamada TI**, um fliperama fictício. Ele 
 ### 1. Criar o banco
 
 1. Crie um projeto novo no Supabase.
-2. Abra **SQL Editor → New query**, cole o conteúdo de [`supabase/fliperamada_supabase.sql`](supabase/fliperamada_supabase.sql) e clique em **Run**. O script cria as tabelas, as regras, as funções e os dados de teste.
+2. Abra **SQL Editor → New query**, cole o conteúdo de [`supabase/placar_supabase.sql`](supabase/placar_supabase.sql) e clique em **Run**. O script cria as tabelas, as regras, as funções e os dados de teste.
 3. Repita o passo 2 com [`supabase/correcao_senha_nula.sql`](supabase/correcao_senha_nula.sql). Esse script bloqueia login com senha vazia.
 
 ### 2. Configurar e rodar o app
@@ -156,9 +157,10 @@ São **19 tabelas** em 4 módulos: Gestão de pessoal, Entradas e estoque, Caixa
 
 | Documento | Onde está |
 |-----------|-----------|
-| Manual do usuário (ABNT) | [`outros/Manual_do_Usuario_ERP_Fliperamada_TI.docx`](outros/Manual_do_Usuario_ERP_Fliperamada_TI.docx) |
-| Diagrama entidade-relacionamento | [`outros/DER/`](outros/DER) |
-| Script do banco | [`supabase/fliperamada_supabase.sql`](supabase/fliperamada_supabase.sql) |
+| Manual do usuário (ABNT) | [`outros/Manual_do_Usuario_Placar_ERP.docx`](outros/Manual_do_Usuario_Placar_ERP.docx) |
+| Documentação técnica (ABNT) | [`outros/Documentacao_Tecnica_Placar_ERP.docx`](outros/Documentacao_Tecnica_Placar_ERP.docx) |
+| Diagrama entidade-relacionamento (Figma) | [`outros/DER/`](outros/DER) |
+| Script do banco | [`supabase/placar_supabase.sql`](supabase/placar_supabase.sql) |
 | Capturas de tela | [`docs/`](docs) |
 
 ---
